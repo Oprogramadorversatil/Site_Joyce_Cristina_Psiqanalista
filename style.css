@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap");
-
 :root {
   color-scheme: light;
   --bg-primary: #FAF8F5;
@@ -18,8 +16,8 @@
   --color-border: #dedbd4;
   --color-focus: #8d5b22;
   --color-white: var(--bg-surface);
-  --font-heading: "Lora", Georgia, serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --content-width: 1160px;
   --page-gutter: 1.25rem;
   --header-height: 5.25rem;
@@ -703,6 +701,14 @@ body:has(#article-dialog[open]) #formacao-e-escritos {
   display: block;
 }
 
+body.is-formation-view main > :not(#formacao-e-escritos) {
+  display: none;
+}
+
+body.is-formation-view #formacao-e-escritos {
+  display: block;
+}
+
 #formacao-e-escritos > p:first-child {
   margin-bottom: 2rem;
 }
@@ -736,8 +742,18 @@ body:has(#article-dialog[open]) #formacao-e-escritos {
   object-position: center top;
 }
 
+#formacao-e-escritos .experience-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+#formacao-e-escritos .experience-card {
+  grid-column: auto;
+  min-height: 0;
+}
+
 #formacao-e-escritos > section[aria-labelledby="professional-guidance-title"] {
   margin-inline: calc(-1 * var(--page-gutter));
+  border-block: 1px solid rgb(194 155 112 / 45%);
   padding-inline: var(--page-gutter);
 }
 
@@ -787,6 +803,11 @@ body:has(#article-dialog[open]) #formacao-e-escritos {
   box-shadow: var(--shadow-card);
 }
 
+#formacao-e-escritos .article-substack-note {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.82rem;
+}
+
 #formacao-e-escritos .contact-callout h3 {
   max-width: 32ch;
   margin-inline: auto;
@@ -798,11 +819,6 @@ body:has(#article-dialog[open]) #formacao-e-escritos {
 #formacao-e-escritos .contact-callout > p:not(.eyebrow) {
   max-width: 42rem;
   margin: 0 auto 1.5rem;
-}
-
-#formacao-e-escritos > .articles > .article-card {
-  max-width: 35rem;
-  margin-bottom: 1.25rem;
 }
 
 #formacao-e-escritos > .articles > .article-grid {
@@ -1136,7 +1152,7 @@ body:has(#article-dialog[open]) #formacao-e-escritos {
   position: fixed;
   z-index: 15;
   right: 1rem;
-  bottom: 1rem;
+  bottom: calc(1rem + var(--cookie-banner-offset, 0px));
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
@@ -1613,7 +1629,7 @@ dialog::backdrop {
 
   .floating-contact {
     right: 1.5rem;
-    bottom: 1.5rem;
+    bottom: calc(1.5rem + var(--cookie-banner-offset, 0px));
   }
 }
 

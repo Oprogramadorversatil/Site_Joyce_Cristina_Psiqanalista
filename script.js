@@ -508,13 +508,27 @@ function setupCookieBanner() {
     return;
   }
 
-  const floatingContact = document.querySelector(".floating-contact");
   const setConsentVisibility = (isVisible) => {
     cookieBanner.hidden = !isVisible;
-    if (floatingContact) {
-      floatingContact.hidden = isVisible;
-    }
+    updateFloatingContactOffset();
   };
+
+  const updateFloatingContactOffset = () => {
+    const rootFontSize = Number.parseFloat(
+      window.getComputedStyle(document.documentElement).fontSize
+    );
+    const gap = Number.isFinite(rootFontSize) ? rootFontSize : 16;
+    const offset = cookieBanner.hidden
+      ? "0px"
+      : `${cookieBanner.getBoundingClientRect().height + gap}px`;
+
+    document.documentElement.style.setProperty(
+      "--cookie-banner-offset",
+      offset
+    );
+  };
+
+  window.addEventListener("resize", updateFloatingContactOffset);
 
   try {
     const savedChoice = window.localStorage.getItem("joyce-privacy-choice");
@@ -546,6 +560,7 @@ function setupCookieBanner() {
         );
         previousStatus?.remove();
         cookieBanner.querySelector(".cookie-copy")?.append(status);
+        updateFloatingContactOffset();
         console.error("Não foi possível guardar a preferência de privacidade.", error);
       }
     });
