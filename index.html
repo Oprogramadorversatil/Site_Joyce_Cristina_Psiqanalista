@@ -10,12 +10,33 @@
     <meta property="og:locale" content="pt_PT">
     <meta property="og:title" content="Joyce Cristina | Psicóloga e Psicanalista">
     <meta property="og:description" content="Escuta psicológica orientada pela Psicanálise. Atendimento online para brasileiros no exterior e presencial em Viana do Castelo, Portugal.">
-    <meta property="og:image" content="assets/joyce-cristina.jpg">
+    <meta property="og:image" content="assets/joyce_perfil.jpeg">
     <meta name="twitter:card" content="summary_large_image">
     <title>Joyce Cristina | Psicóloga e Psicanalista em Viana do Castelo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <style>
+      #formacao-e-escritos {
+        display: none;
+      }
+
+      #formacao-e-escritos:target {
+        display: block;
+      }
+
+      body:has(#formacao-e-escritos:target) main > :not(#formacao-e-escritos) {
+        display: none;
+      }
+
+      body:has(#article-dialog[open]) main > :not(#formacao-e-escritos) {
+        display: none;
+      }
+
+      body:has(#article-dialog[open]) #formacao-e-escritos {
+        display: block;
+      }
+    </style>
     <script src="script.js" defer></script>
     <script type="application/ld+json">
       {
@@ -68,9 +89,15 @@
     <header class="site-header" id="inicio">
       <div class="header-inner">
         <a class="brand" href="#inicio" aria-label="Joyce Cristina — página inicial">
-          <span class="brand-name">Joyce Cristina</span>
+          <img
+            src="assets/joyce_logo.jpeg"
+            alt="Logo Joyce Cristina - Psicóloga e Psicanalista - CRP 06/177031 | OPP 32672"
+            style="width: auto; max-height: 52px; object-fit: contain"
+            onerror="this.hidden = true; this.nextElementSibling.hidden = false"
+          >
+          <span class="brand-name" hidden>Joyce Cristina</span>
           <span class="brand-description">Psicóloga e Psicanalista</span>
-          <span class="brand-registration">CRP 06/177031 | OPP 32672</span>
+          <span class="brand-registration">CRP 06/177031 | Cédula OPP 32672</span>
         </a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menu de navegação">
@@ -84,7 +111,7 @@
             <li><a href="#inicio">Início</a></li>
             <li><a href="#como-funciona">Como Funciona</a></li>
             <li><a href="#sobre-mim">Sobre Mim</a></li>
-            <li><a href="#textos">Textos &amp; Artigos</a></li>
+            <li><a href="#formacao-e-escritos">Textos &amp; Artigos</a></li>
             <li><a href="#duvidas">Dúvidas</a></li>
           </ul>
           <a class="button button-small" href="https://wa.me/351927273458?text=Ol%C3%A1%2C%20Joyce%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento%20psicol%C3%B3gico." target="_blank" rel="noopener noreferrer">
@@ -113,10 +140,9 @@
 
         <div class="hero-portrait">
           <div class="portrait-frame">
-            <img src="assets/joyce-cristina.jpg" alt="Psicóloga e Psicanalista Joyce Cristina - CRP 06/177031 e OPP 32672" width="640" height="760" fetchpriority="high">
+            <img src="assets/joyce_perfil.jpeg" alt="Psicóloga e Psicanalista Joyce Cristina - CRP 06/177031 e OPP 32672" width="640" height="760" fetchpriority="high" onerror="this.hidden = true">
             <div class="portrait-fallback" aria-hidden="true">
-              <span class="fallback-initials">JC</span>
-              <span>Joyce Cristina</span>
+              <span>Foto de Joyce Cristina indisponível</span>
             </div>
           </div>
           <p class="registration-badge">CRP 06/177031 <span aria-hidden="true">•</span> OPP 32672</p>
@@ -195,10 +221,9 @@
         <div class="section-shell about-layout">
           <div class="about-portrait">
             <div class="about-portrait-frame">
-              <img src="assets/joyce-consultorio.jpg" alt="Joyce Cristina, Psicóloga e Psicanalista" width="560" height="680" loading="lazy">
+              <img src="assets/joyce_perfil.jpeg" alt="Psicóloga e Psicanalista Joyce Cristina - CRP 06/177031 e OPP 32672" width="560" height="680" loading="lazy" onerror="this.hidden = true">
               <div class="portrait-fallback portrait-fallback-about" aria-hidden="true">
-                <span class="fallback-initials">JC</span>
-                <span>Joyce Cristina</span>
+                <span>Foto de Joyce Cristina indisponível</span>
               </div>
             </div>
             <p class="image-caption">Atendimento online e presencial em Viana do Castelo</p>
@@ -226,28 +251,149 @@
         <div class="section-heading">
           <p class="eyebrow">Leituras para reflexão</p>
           <h2 id="articles-title">Escritos sobre Psicologia e Psicanálise</h2>
-          <p>Textos informativos e reflexivos. A leitura não substitui uma avaliação ou acompanhamento psicológico individual.</p>
+          <p>Conheça textos sobre Psicanálise, subjetividade e experiências cotidianas. A leitura não substitui uma avaliação ou acompanhamento psicológico individual.</p>
+        </div>
+        <p>Na página de Escritos, Formação e Outros Trabalhos você encontra uma seleção de leituras e informações sobre meu percurso. Nem todos os textos ficam disponíveis neste site, para manter a página leve; outros estão no Substack.</p>
+        <p class="centered-action">
+          <a class="button" href="#formacao-e-escritos">Acessar página de Escritos, Formação e Outros Trabalhos</a>
+        </p>
+        <p><a class="text-link" href="https://substack.com/@psijoycecristina" target="_blank" rel="noopener noreferrer">Acessar meu perfil completo no Substack <span aria-hidden="true">↗</span></a></p>
+      </section>
+
+      <section class="section section-shell" id="formacao-e-escritos" aria-labelledby="formation-title">
+        <p><a class="text-link" href="#inicio"><span aria-hidden="true">←</span> Voltar para a página principal</a></p>
+        <div class="section-heading">
+          <p class="eyebrow">Formação, estudos psicanalíticos e outros trabalhos</p>
+          <h1 id="formation-title">Formação e escritos</h1>
+          <p>Um espaço para conhecer meu percurso acadêmico, trabalhos e textos de reflexão.</p>
         </div>
 
-        <div class="article-controls">
-          <label class="search-label" for="article-search">Buscar por título ou palavra-chave</label>
-          <div class="search-field">
-            <input id="article-search" type="search" placeholder="O que você gostaria de encontrar?" autocomplete="off" aria-controls="article-list">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-          </div>
-          <div class="article-filters" role="group" aria-label="Filtrar textos por categoria">
-            <button class="filter-button is-active" type="button" data-category="Todos" aria-pressed="true">Todos</button>
-            <button class="filter-button" type="button" data-category="Psicanálise" aria-pressed="false">Psicanálise</button>
-            <button class="filter-button" type="button" data-category="Vida no Exterior" aria-pressed="false">Vida no Exterior</button>
-            <button class="filter-button" type="button" data-category="Relacionamentos" aria-pressed="false">Relacionamentos</button>
-            <button class="filter-button" type="button" data-category="Subjetividade" aria-pressed="false">Subjetividade</button>
+        <div class="about-layout">
+          <figure class="about-portrait">
+            <div class="about-portrait-frame">
+              <img src="assets/joyce_podcast.jpeg" alt="Joyce Cristina em participação em podcast" width="560" height="680" loading="lazy" onerror="this.hidden = true">
+              <div class="portrait-fallback portrait-fallback-about" aria-hidden="true">
+                <span>Imagem da participação em podcast indisponível</span>
+              </div>
+            </div>
+            <figcaption class="image-caption">Participação em podcast sobre violência psicológica invisível.</figcaption>
+          </figure>
+
+          <div class="about-copy">
+            <h2 id="academic-about-title">Sobre Mim — percurso acadêmico</h2>
+            <div class="about-text">
+              <p>Sou psicóloga desde 2021, com formação pela Universidade de Mogi das Cruzes (UMC), diploma reconhecido em Portugal como Mestrado Integrado em Psicologia pela Universidade do Minho, e pós-graduação em Psicanálise e Análise do Contemporâneo pela PUCRS.</p>
+              <p>Minha trajetória na Psicologia é orientada pela Psicanálise, especialmente pelas obras de Freud e Lacan. Tenho interesse pelas relações entre sujeito, cultura e contemporaneidade, com estudos voltados à constituição subjetiva, ao amor, ao narcisismo e às diferentes manifestações do sofrimento psíquico. Meu trabalho de conclusão de pós-graduação teve como tema <em>O Amor e a Subjetividade na Era dos Imperativos Narcísicos</em>.</p>
+              <p>Atuo na clínica psicológica e mantenho um percurso contínuo de formação, que inclui análise pessoal, supervisão clínica, intervisão com colegas e participação em grupos de estudos e espaços de discussão psicanalítica.</p>
+              <p>Além da prática clínica, busco participar de espaços de transmissão e circulação do conhecimento. Já participei de podcast sobre violência psicológica invisível, escrevo no Substack e ministrei palestra em instituição de ensino superior sobre uma perspectiva psicanalítica do autismo.</p>
+              <p>Antes de me dedicar à Psicologia, construí uma trajetória de sete anos na área de Recursos Humanos, na Suzano, com experiência em operações de RH e Desenvolvimento Organizacional. Essa experiência também atravessa meus interesses profissionais atuais, especialmente nas discussões sobre trabalho, relações profissionais, saúde mental e transições de carreira.</p>
+              <p>Tenho interesse em ampliar interlocuções com psicólogos, psicanalistas, pesquisadores e instituições. Estou aberta à participação em eventos, entrevistas, podcasts, palestras, grupos de estudos e projetos de produção e transmissão de conhecimento.</p>
+              <p>Também tenho especial interesse em apoiar psicólogos recém-formados e analistas em início de percurso, oferecendo espaços de escuta e interlocução sobre os primeiros passos na clínica, os desafios da construção de uma prática profissional, a inserção no mercado de trabalho e os caminhos para o exercício da Psicologia em Portugal, considerando os processos de reconhecimento de formação e inserção profissional no país.</p>
+              <p>Acredito na formação como um percurso permanente, construído não apenas pelo estudo, mas também pela experiência clínica, pela análise pessoal, pela supervisão e pelo encontro com outros profissionais.</p>
+            </div>
           </div>
         </div>
 
-        <div class="article-grid" id="article-list" aria-live="polite" aria-busy="true">
-          <p class="article-loading">Os textos serão apresentados aqui.</p>
-        </div>
-        <p class="article-empty" id="article-empty" hidden>Nenhum texto encontrado com esses critérios. Experimente outra busca ou categoria.</p>
+        <section class="section" aria-labelledby="highlights-title">
+          <div class="section-heading">
+            <p class="eyebrow">Percurso e interlocuções</p>
+            <h2 id="highlights-title">Destaques da atuação</h2>
+          </div>
+          <div class="experience-grid">
+            <article class="experience-card">
+              <h3>Formação &amp; Referencial Teórico</h3>
+              <p>Psicologia pela UMC, com reconhecimento como Mestrado Integrado em Psicologia pela Universidade do Minho; pós-graduação em Psicanálise e Análise do Contemporâneo pela PUCRS; orientação pelas obras de Freud e Lacan.</p>
+            </article>
+            <article class="experience-card">
+              <h3>Transmissão &amp; Produção</h3>
+              <p>Escritos no <a href="https://substack.com/@psijoycecristina" target="_blank" rel="noopener noreferrer">Substack</a>, participação em podcast sobre violência psicológica invisível e palestra acadêmica sobre uma perspectiva psicanalítica do autismo.</p>
+            </article>
+            <article class="experience-card">
+              <h3>Apoio a Psicólogos em Início de Percurso</h3>
+              <p>Escuta e interlocução sobre os primeiros passos na clínica, a inserção profissional e o reconhecimento de formação para atuar em Portugal.</p>
+            </article>
+            <article class="experience-card">
+              <h3>Interlocuções &amp; Convites</h3>
+              <p>Disponibilidade para eventos, entrevistas, podcasts, palestras, grupos de estudos e projetos de transmissão de conhecimento.</p>
+              <a class="button button-small" href="https://api.whatsapp.com/send?phone=351927273458&amp;text=Ol%C3%A1%2C%20Joyce%21%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20projetos%2C%20palestras%20ou%20interlocu%C3%A7%C3%B5es%20profissionais." target="_blank" rel="noopener noreferrer">Conversar sobre interlocuções</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="articles" aria-labelledby="dedicated-articles-title">
+          <div class="section-heading">
+            <p class="eyebrow">Leituras para reflexão</p>
+            <h2 id="dedicated-articles-title">Escritos sobre Psicologia e Psicanálise</h2>
+            <p>Textos informativos e reflexivos. A leitura não substitui uma avaliação ou acompanhamento psicológico individual. Nem todos os textos ficam neste site, para mantê-lo leve; outros estão no Substack.</p>
+          </div>
+          <article class="article-card">
+            <p class="article-card-category">Psicanálise</p>
+            <h3>Por que evitamos a vida?</h3>
+            <p>Reflexão clínica e psicanalítica sobre as formas como evitamos o encontro com a própria vida, o desejo e os impasses que atravessam o cotidiano.</p>
+            <a class="text-link" href="https://psijoycecristina.substack.com/p/por-que-evitamos-a-vida" target="_blank" rel="noopener noreferrer">Ler no Substack <span aria-hidden="true">↗</span></a>
+          </article>
+          <p><a class="text-link" href="https://substack.com/@psijoycecristina" target="_blank" rel="noopener noreferrer">Ver todos os textos no Substack <span aria-hidden="true">↗</span></a></p>
+
+          <div class="article-controls">
+            <label class="search-label" for="article-search">Buscar por título ou palavra-chave</label>
+            <div class="search-field">
+              <input id="article-search" type="search" placeholder="O que você gostaria de encontrar?" autocomplete="off" aria-controls="article-list">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+            </div>
+            <div class="article-filters" role="group" aria-label="Filtrar textos por categoria">
+              <button class="filter-button is-active" type="button" data-category="Todos" aria-pressed="true">Todos</button>
+              <button class="filter-button" type="button" data-category="Psicanálise" aria-pressed="false">Psicanálise</button>
+              <button class="filter-button" type="button" data-category="Vida no Exterior" aria-pressed="false">Vida no Exterior</button>
+              <button class="filter-button" type="button" data-category="Relacionamentos" aria-pressed="false">Relacionamentos</button>
+              <button class="filter-button" type="button" data-category="Subjetividade" aria-pressed="false">Subjetividade</button>
+            </div>
+          </div>
+
+          <div class="article-grid" id="article-list" aria-live="polite" aria-busy="true">
+            <p class="article-loading">Os textos serão apresentados aqui.</p>
+          </div>
+          <p class="article-empty" id="article-empty" hidden>Nenhum texto encontrado com esses critérios. Experimente outra busca ou categoria.</p>
+        </section>
+
+        <section class="section section-soft" aria-labelledby="professional-guidance-title">
+          <div class="section-heading">
+            <p class="eyebrow">Trocas e interlocução</p>
+            <h2 id="professional-guidance-title">Orientação e Interlocução Profissional</h2>
+            <p>Espaços de conversa e troca profissional, distintos do atendimento psicológico. As informações compartilhadas sobre processos em Portugal não substituem orientações oficiais dos órgãos competentes ou assessoria especializada.</p>
+          </div>
+          <div class="experience-grid">
+            <article class="experience-card">
+              <h3>Início da Prática Clínica</h3>
+              <p><strong>Os primeiros passos na clínica não precisam ser dados sozinho.</strong></p>
+              <p>Começar a atender envolve desafios que nem sempre encontram espaço na formação acadêmica. Como conseguir os primeiros pacientes? Como organizar os atendimentos? Como estabelecer honorários, contratos e combinados? Como lidar com as inseguranças que aparecem no início da prática?</p>
+              <p>Ofereço um espaço de orientação e interlocução para psicólogos recém-formados e profissionais em início de percurso, compartilhando experiências e discutindo questões práticas e clínicas que atravessam a construção de uma prática profissional.</p>
+              <p>A proposta é oferecer um espaço de troca, reflexão e apoio para quem está começando a construir seu caminho na Psicologia.</p>
+              <a class="button button-small" href="https://api.whatsapp.com/send?phone=351927273458&amp;text=Ol%C3%A1%2C%20Joyce%21%20Gostaria%20de%20conversar%20sobre%20orienta%C3%A7%C3%A3o%20para%20o%20in%C3%ADcio%20da%20pr%C3%A1tica%20cl%C3%ADnica." target="_blank" rel="noopener noreferrer">Conversar sobre o início da clínica</a>
+            </article>
+            <article class="experience-card">
+              <h3>Transição de Carreira</h3>
+              <p><strong>Mudar de caminho também exige reconhecer o caminho que já foi percorrido.</strong></p>
+              <p>Antes de me dedicar à Psicologia, construí uma trajetória de sete anos na área de Recursos Humanos, passando por diferentes funções e experiências em uma grande empresa.</p>
+              <p>Conheço os desafios de repensar escolhas profissionais, mudar de área, lidar com as incertezas e construir uma nova identidade profissional.</p>
+              <p>Hoje, compartilho essa experiência com pessoas que estão considerando uma transição de carreira ou atravessando esse processo, oferecendo um espaço de conversa e orientação para pensar possibilidades, reconhecer competências e organizar os próximos passos.</p>
+              <a class="button button-small" href="https://api.whatsapp.com/send?phone=351927273458&amp;text=Ol%C3%A1%2C%20Joyce%21%20Tenho%20interesse%20em%20conversar%20sobre%20transi%C3%A7%C3%A3o%20de%20carreira." target="_blank" rel="noopener noreferrer">Conversar sobre transição de carreira</a>
+            </article>
+            <article class="experience-card">
+              <h3>Psicologia em Portugal</h3>
+              <p><strong>Da formação no Brasil ao exercício profissional em Portugal: caminhos possíveis e desafios reais.</strong></p>
+              <p>O processo de mudança de país e de reconhecimento da formação em Psicologia envolve etapas, documentos, decisões e muitas dúvidas.</p>
+              <p>A partir da minha própria experiência de reconhecimento do diploma, processo junto à Ordem dos Psicólogos Portugueses (OPP) e organização para o exercício profissional em Portugal, ofereço orientação e compartilhamento de informações para psicólogos brasileiros que desejam seguir esse caminho.</p>
+              <p>Podemos conversar sobre reconhecimento acadêmico, inscrição na OPP, documentação, formalização da atividade profissional, organização inicial e os desafios de começar a trabalhar na área em outro país.</p>
+              <p>A proposta é compartilhar caminhos, experiências e informações práticas, sem substituir orientações oficiais dos órgãos competentes ou assessoria especializada.</p>
+              <a class="button button-small" href="https://api.whatsapp.com/send?phone=351927273458&amp;text=Ol%C3%A1%2C%20Joyce%21%20Gostaria%20de%20saber%20mais%20sobre%20orienta%C3%A7%C3%A3o%20para%20psic%C3%B3logos%20que%20desejam%20exercer%20a%20profiss%C3%A3o%20em%20Portugal." target="_blank" rel="noopener noreferrer">Conversar sobre Psicologia em Portugal</a>
+            </article>
+          </div>
+          <div class="contact-callout">
+            <h3>Tem uma ideia, um projeto ou um percurso que gostaria de conversar comigo?</h3>
+            <p>Estou aberta a novas interlocuções, trocas profissionais e projetos. Entre em contato pelo WhatsApp para conversarmos sobre sua demanda.</p>
+            <a class="button" href="https://api.whatsapp.com/send?phone=351927273458&amp;text=Ol%C3%A1%2C%20Joyce%21%20Gostaria%20de%20conversar%20sobre%20uma%20ideia%2C%20projeto%20ou%20interlocu%C3%A7%C3%A3o%20profissional." target="_blank" rel="noopener noreferrer">Falar com Joyce pelo WhatsApp</a>
+          </div>
+        </section>
       </section>
 
       <section class="faq section section-soft" id="duvidas" aria-labelledby="faq-title">
@@ -315,10 +461,15 @@
       <div class="section-shell footer-grid">
         <div class="footer-professional">
           <a class="brand footer-brand" href="#inicio">
-            <span class="brand-name">Joyce Cristina</span>
-            <span class="brand-description">Psicóloga e Psicanalista</span>
+            <img
+              src="assets/joyce_logo.jpeg"
+              alt="Logo Joyce Cristina - Psicóloga e Psicanalista - CRP 06/177031 | OPP 32672"
+              style="width: auto; max-height: 60px; object-fit: contain"
+              onerror="this.hidden = true; this.nextElementSibling.hidden = false"
+            >
+            <span class="brand-name" hidden>Joyce Cristina</span>
           </a>
-          <p>CRP 06/177031 <span aria-hidden="true">|</span> Cédula OPP 32672</p>
+          <p>Psicóloga e Psicanalista<br>CRP 06/177031 <span aria-hidden="true">|</span> Cédula OPP 32672</p>
         </div>
         <div class="footer-contact">
           <h2>Atendimento</h2>

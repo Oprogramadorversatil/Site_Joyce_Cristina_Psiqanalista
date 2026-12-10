@@ -2,10 +2,17 @@
 
 document.documentElement.classList.add("js");
 
-const whatsappUrl =
-  "https://wa.me/351927273458?text=Ol%C3%A1%2C%20Joyce%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento%20psicol%C3%B3gico.";
-
 const articles = [
+  {
+    slug: "por-que-evitamos-a-vida",
+    titulo: "Por que evitamos a vida?",
+    categoria: "Psicanálise",
+    tempoLeitura: "Leitura no Substack",
+    resumo:
+      "Reflexão clínica e psicanalítica sobre as formas como evitamos o encontro com a própria vida, o desejo e os impasses que atravessam o cotidiano.",
+    urlSubstack:
+      "https://psijoycecristina.substack.com/p/por-que-evitamos-a-vida"
+  },
   {
     slug: "estar-entre-dois-lugares",
     titulo: "Estar entre dois lugares",
@@ -13,6 +20,7 @@ const articles = [
     tempoLeitura: "3 min de leitura",
     resumo:
       "Morar fora pode trazer encontros, descobertas e também a sensação de pertencer a mais de um lugar — ou de ainda procurar onde se sentir em casa.",
+    urlSubstack: null,
     conteudoCompleto: [
       "Mudar de país é uma experiência que não se resume ao deslocamento geográfico. Há novos hábitos, modos de falar, referências e relações que passam a fazer parte do cotidiano. Ao mesmo tempo, vínculos e lembranças continuam presentes, ainda que a distância transforme a maneira de vivê-los.",
       "Entre o que ficou e o que começa, algumas pessoas reconhecem uma sensação de estar entre dois lugares. Isso não precisa ser entendido como uma contradição a resolver. Pode ser uma experiência singular, que muda com o tempo e ganha sentidos diferentes em cada história.",
@@ -26,23 +34,11 @@ const articles = [
     tempoLeitura: "3 min de leitura",
     resumo:
       "A adaptação a uma nova cultura não acontece de maneira igual para todas as pessoas. O cotidiano pode revelar sentimentos e questões próprias de cada percurso.",
+    urlSubstack: null,
     conteudoCompleto: [
       "Chegar a um novo país envolve aprender códigos cotidianos, encontrar referências e estabelecer novas relações. Algumas mudanças são visíveis; outras aparecem aos poucos, na forma como cada pessoa percebe a si mesma e o lugar que ocupa.",
       "Nem sempre a adaptação segue uma linha contínua. Há dias de familiaridade e outros em que as diferenças, a saudade ou a distância ficam mais presentes. Essas experiências não indicam, por si só, que alguém esteja a falhar em adaptar-se.",
       "Poder falar sobre o que está acontecendo, sem precisar comparar o próprio percurso ao de outras pessoas, pode ajudar a dar atenção aos sentidos dessa experiência. Cada história tem seu tempo, seus recursos e suas particularidades."
-    ]
-  },
-  {
-    slug: "escuta-e-o-tempo-de-cada-pessoa",
-    titulo: "A escuta e o tempo de cada pessoa",
-    categoria: "Psicanálise",
-    tempoLeitura: "2 min de leitura",
-    resumo:
-      "Uma escuta clínica não oferece respostas prontas: abre espaço para que cada pessoa possa falar e construir sentidos para as próprias questões.",
-    conteudoCompleto: [
-      "Na Psicanálise, a escuta considera que aquilo que uma pessoa vive tem sentidos próprios e se relaciona com sua história. Por isso, não parte de uma fórmula igual para todas as pessoas nem de respostas antecipadas.",
-      "Falar pode permitir que questões antes difíceis de nomear encontrem palavras e novas conexões. Esse processo não precisa seguir um ritmo predeterminado: o tempo e o percurso são singulares.",
-      "A relação de trabalho é construída com cuidado e dentro de um enquadre profissional. A escuta não promete resultados específicos, mas oferece um espaço para abordar o que cada pessoa considera importante."
     ]
   },
   {
@@ -52,6 +48,7 @@ const articles = [
     tempoLeitura: "3 min de leitura",
     resumo:
       "Os vínculos fazem parte da vida de diferentes maneiras. Refletir sobre eles pode incluir desejos, limites, conflitos e mudanças.",
+    urlSubstack: null,
     conteudoCompleto: [
       "As relações ocupam lugares diferentes ao longo da vida. Algumas oferecem proximidade e apoio; outras podem trazer dúvidas, desencontros ou conflitos. Uma mesma relação também pode ser vivida de modos distintos em momentos diferentes.",
       "Falar sobre limites não significa encontrar uma regra universal para todos os vínculos. Pode ser uma maneira de perceber o que cada pessoa deseja, o que lhe causa desconforto e como sua história participa da forma de se relacionar.",
@@ -66,16 +63,17 @@ const articleEmpty = document.getElementById("article-empty");
 const articleDialog = document.getElementById("article-dialog");
 const privacyDialog = document.getElementById("privacy-dialog");
 const cookieBanner = document.getElementById("cookie-banner");
-let activeCategory = "Todos";
+let activeCategory = "todos";
 let activeArticleSlug = null;
 let articleReturnFocus = null;
 let privacyReturnFocus = null;
 
 function normalizeText(value) {
-  return value
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("pt-PT");
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
 function createArticleCard(article) {
@@ -96,31 +94,48 @@ function createArticleCard(article) {
   readingTime.className = "article-card-meta";
   readingTime.textContent = article.tempoLeitura;
 
-  const readButton = document.createElement("button");
-  readButton.className = "text-link";
-  readButton.type = "button";
-  readButton.dataset.readArticle = article.slug;
-  readButton.textContent = "Ler texto completo";
+  let readAction;
+  if (article.urlSubstack) {
+    readAction = document.createElement("a");
+    readAction.href = article.urlSubstack;
+    readAction.target = "_blank";
+    readAction.rel = "noopener noreferrer";
+    readAction.setAttribute(
+      "aria-label",
+      `Ler "${article.titulo}" no Substack (abre em nova aba)`
+    );
+    readAction.textContent = "Ler no Substack";
+  } else {
+    readAction = document.createElement("button");
+    readAction.type = "button";
+    readAction.dataset.readArticle = article.slug;
+    readAction.setAttribute("aria-label", `Ler o texto: ${article.titulo}`);
+    readAction.textContent = "Ler texto completo";
+  }
+  readAction.classList.add("text-link");
 
-  card.append(category, title, summary, readingTime, readButton);
+  card.append(category, title, summary, readingTime, readAction);
   return card;
 }
 
 function renderArticles() {
-  if (!articleList || !articleSearch || !articleEmpty) {
+  if (!articleList) {
     return;
   }
 
-  const searchTerm = normalizeText(articleSearch.value.trim());
+  const searchTerm = normalizeText(articleSearch?.value);
   const visibleArticles = articles.filter((article) => {
     const matchesCategory =
-      activeCategory === "Todos" || article.categoria === activeCategory;
+      activeCategory === "todos" ||
+      normalizeText(article.categoria) === activeCategory;
     const searchableText = normalizeText(
       [
         article.titulo,
         article.categoria,
         article.resumo,
-        ...article.conteudoCompleto
+        ...(Array.isArray(article.conteudoCompleto)
+          ? article.conteudoCompleto
+          : [])
       ].join(" ")
     );
 
@@ -134,7 +149,9 @@ function renderArticles() {
 
   articleList.replaceChildren(fragment);
   articleList.setAttribute("aria-busy", "false");
-  articleEmpty.hidden = visibleArticles.length > 0;
+  if (articleEmpty) {
+    articleEmpty.hidden = visibleArticles.length > 0;
+  }
 }
 
 function articleHash(slug) {
@@ -151,7 +168,7 @@ function setArticleContent(article) {
   const copyFeedback = document.getElementById("copy-feedback");
 
   if (!category || !title || !readingTime || !body) {
-    return;
+    return false;
   }
 
   category.textContent = article.categoria;
@@ -159,7 +176,7 @@ function setArticleContent(article) {
   readingTime.textContent = article.tempoLeitura;
 
   const paragraphs = document.createDocumentFragment();
-  article.conteudoCompleto.forEach((text) => {
+  (article.conteudoCompleto || []).forEach((text) => {
     const paragraph = document.createElement("p");
     paragraph.textContent = text;
     paragraphs.append(paragraph);
@@ -169,11 +186,17 @@ function setArticleContent(article) {
   if (copyFeedback) {
     copyFeedback.textContent = "";
   }
+
+  return true;
 }
 
 function showArticle(slug, { updateUrl = false } = {}) {
   const article = articles.find((item) => item.slug === slug);
-  if (!article || !articleDialog) {
+  if (!article || !articleDialog || !Array.isArray(article.conteudoCompleto)) {
+    return false;
+  }
+
+  if (!setArticleContent(article)) {
     return false;
   }
 
@@ -182,7 +205,6 @@ function showArticle(slug, { updateUrl = false } = {}) {
   }
 
   activeArticleSlug = article.slug;
-  setArticleContent(article);
 
   if (updateUrl && window.location.hash !== articleHash(article.slug)) {
     window.history.pushState(
@@ -190,6 +212,7 @@ function showArticle(slug, { updateUrl = false } = {}) {
       "",
       `${window.location.pathname}${window.location.search}${articleHash(article.slug)}`
     );
+    syncPageView();
   }
 
   if (!articleDialog.open) {
@@ -219,6 +242,60 @@ function openArticleFromHash() {
   closeArticleFromLocation();
 }
 
+function syncPageView({ scrollToTop = false } = {}) {
+  const formationPage = document.getElementById("formacao-e-escritos");
+  if (!formationPage) {
+    return;
+  }
+
+  const hash = window.location.hash;
+  const isArticleRoute = /^#artigo-[a-z0-9-]+$/i.test(hash);
+  const isKnownArticleRoute =
+    isArticleRoute &&
+    articles.some((article) => article.slug === hash.slice("#artigo-".length));
+  const isFormationPage =
+    hash === "#formacao-e-escritos" || isKnownArticleRoute;
+
+  document.body.classList.toggle("is-formation-view", isFormationPage);
+  formationPage.setAttribute("aria-hidden", String(!isFormationPage));
+
+  const main = document.querySelector("main");
+  if (main) {
+    Array.from(main.children).forEach((section) => {
+      if (section !== formationPage) {
+        section.setAttribute("aria-hidden", String(isFormationPage));
+      }
+    });
+  }
+
+  setNavigationMenuOpen(false);
+
+  if (scrollToTop && hash === "#formacao-e-escritos") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function setupPageNavigation() {
+  let previousHash = window.location.hash;
+
+  function handleLocationChange() {
+    const currentHash = window.location.hash;
+    const shouldScrollToTop =
+      currentHash === "#formacao-e-escritos" && currentHash !== previousHash;
+    previousHash = currentHash;
+
+    syncPageView({ scrollToTop: shouldScrollToTop });
+    openArticleFromHash();
+  }
+
+  window.addEventListener("hashchange", handleLocationChange);
+  window.addEventListener("popstate", handleLocationChange);
+
+  syncPageView({
+    scrollToTop: window.location.hash === "#formacao-e-escritos"
+  });
+}
+
 function openPrivacyDialog(trigger) {
   if (!privacyDialog || privacyDialog.open) {
     return;
@@ -242,28 +319,19 @@ function setupNavigation() {
     return;
   }
 
-  function setMenuOpen(isOpen) {
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"
-    );
-    navigation.classList.toggle("is-open", isOpen);
-  }
-
   menuToggle.addEventListener("click", () => {
-    setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    setNavigationMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
   });
 
   navigation.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("a")) {
-      setMenuOpen(false);
+      setNavigationMenuOpen(false);
     }
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      setMenuOpen(false);
+      setNavigationMenuOpen(false);
     }
   });
 
@@ -274,15 +342,31 @@ function setupNavigation() {
       !navigation.contains(event.target) &&
       !menuToggle.contains(event.target)
     ) {
-      setMenuOpen(false);
+      setNavigationMenuOpen(false);
     }
   });
 
   window.addEventListener("resize", () => {
     if (window.matchMedia("(min-width: 900px)").matches) {
-      setMenuOpen(false);
+      setNavigationMenuOpen(false);
     }
   });
+}
+
+function setNavigationMenuOpen(isOpen) {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navigation = document.getElementById("primary-navigation");
+
+  if (!menuToggle || !navigation) {
+    return;
+  }
+
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"
+  );
+  navigation.classList.toggle("is-open", isOpen);
 }
 
 function setupArticles() {
@@ -294,7 +378,7 @@ function setupArticles() {
 
   document.querySelectorAll(".filter-button").forEach((button) => {
     button.addEventListener("click", () => {
-      activeCategory = button.dataset.category || "Todos";
+      activeCategory = normalizeText(button.dataset.category || "Todos");
 
       document.querySelectorAll(".filter-button").forEach((filterButton) => {
         const isActive = filterButton === button;
@@ -345,8 +429,9 @@ function setupArticles() {
         window.history.replaceState(
           null,
           "",
-          `${window.location.pathname}${window.location.search}`
+          `${window.location.pathname}${window.location.search}#formacao-e-escritos`
         );
+        syncPageView();
       }
 
       activeArticleSlug = null;
@@ -383,8 +468,6 @@ function setupArticles() {
     });
   }
 
-  window.addEventListener("hashchange", openArticleFromHash);
-  window.addEventListener("popstate", openArticleFromHash);
   openArticleFromHash();
 }
 
@@ -493,11 +576,18 @@ function setupFaq() {
 
 function setupPortraitFallbacks() {
   document
-    .querySelectorAll(".portrait-frame img, .about-portrait-frame img")
+    .querySelectorAll(
+      ".brand img, .portrait-frame img, .about-portrait-frame img"
+    )
     .forEach((image) => {
       const revealFallback = () => {
         image.hidden = true;
         image.style.display = "none";
+
+        const fallback = image.nextElementSibling;
+        if (fallback instanceof HTMLElement && fallback.matches(".brand-name")) {
+          fallback.hidden = false;
+        }
       };
 
       image.addEventListener("error", revealFallback, { once: true });
@@ -513,12 +603,9 @@ function setupPageDetails() {
   if (year) {
     year.textContent = String(new Date().getFullYear());
   }
-
-  document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
-    link.href = whatsappUrl;
-  });
 }
 
+setupPageNavigation();
 setupNavigation();
 setupArticles();
 setupPrivacyDialog();
